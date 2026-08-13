@@ -41,3 +41,21 @@ Dacă vrei protejat cu parolă pentru cine adaugă/vede colete, spune-mi și ada
 - Total colete, kg și valoare, actualizate automat
 - Tipărire etichetă/aviz de expediere pentru fiecare colet (buton "🖨 Etichetă")
 - Schimbare status colet direct din tabel
+
+## Autentificare & roluri
+
+Aplicația are acum ecran de login. Fiecare agenție are cont propriu și vede **doar** coletele înregistrate de ea. Contul master vede **tot**, centralizat pe agenții.
+
+Conturi create inițial:
+
+| Utilizator | Parolă | Rol |
+|---|---|---|
+| `administrator` | `Resita0505` | Master — vede tot, centralizat |
+| `dortmund` | `Dortmund` | Agenția Dortmund |
+| `stuttgart` | `Stuttgart` | Agenția Stuttgart |
+
+Recomandat: schimbă parolele din cont master după prima conectare (din butonul "👤 Utilizatori" poți crea alți useri; ștergerea/schimbarea parolei unui user existent se face din Supabase, spune-mi dacă vrei să adaug și asta direct în aplicație).
+
+### Cum adaugi o agenție/utilizator nou
+
+Loghează-te ca `administrator`, apasă **👤 Utilizatori** (sus, dreapta), completează rol / nume agenție / utilizator / parolă și apasă **Creează utilizator**. Contul e activ imediat, fără să mai vii la mine.
