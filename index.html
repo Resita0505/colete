@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registru Colete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16213E;
+    --navy-2:#1F2E52;
+    --paper:#F5F2EA;
+    --paper-2:#FFFFFF;
+    --amber:#D97B2E;
+    --amber-dark:#B4611E;
+    --ink:#1B1B1B;
+    --slate:#6B7280;
+    --line:#DDD6C7;
+    --green:#2F7A4D;
+    --red:#B3432B;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .disp{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.03em;}
+
+  header.top{
+    background:var(--navy);
+    color:#fff;
+    padding:22px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:4px solid var(--amber);
+  }
+  header.top .brand{display:flex;align-items:center;gap:14px;}
+  header.top .brand-mark{
+    width:40px;height:40px;border:2px solid var(--amber);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;
+    color:var(--amber);
+    transform:rotate(0deg);
+  }
+  header.top h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;margin:0;letter-spacing:0.04em;text-transform:uppercase;}
+  header.top .sub{font-size:12px;color:#B9C0D4;margin-top:2px;letter-spacing:0.08em;text-transform:uppercase;}
+  header.top .stats{display:flex;gap:28px;}
+  header.top .stat{text-align:right;}
+  header.top .stat .num{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:600;color:var(--amber);line-height:1;}
+  header.top .stat .lbl{font-size:10px;color:#B9C0D4;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;}
+
+  main{max-width:1280px;margin:0 auto;padding:28px 32px 80px;display:grid;grid-template-columns:380px 1fr;gap:28px;}
+  @media (max-width:900px){ main{grid-template-columns:1fr;} }
+
+  .panel{background:var(--paper-2);border:1px solid var(--line);}
+  .panel-head{
+    padding:14px 18px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .panel-head h2{font-family:'Barlow Condensed',sans-serif;font-size:19px;margin:0;text-transform:uppercase;letter-spacing:0.04em;}
+  .panel-body{padding:18px;}
+
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--slate);margin-bottom:5px;font-weight:600;}
+  .field input, .field select, .field textarea{
+    width:100%;padding:9px 10px;border:1px solid var(--line);background:var(--paper);
+    font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--amber);outline-offset:1px;background:#fff;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .divider{border:none;border-top:1px dashed var(--line);margin:16px 0;position:relative;}
+  .divider span{position:absolute;top:-9px;left:0;background:var(--paper-2);padding-right:10px;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--amber-dark);font-weight:700;}
+
+  button{cursor:pointer;font-family:'Inter',sans-serif;border:none;}
+  .btn-primary{
+    width:100%;background:var(--amber);color:#fff;padding:12px;font-weight:600;
+    font-size:14px;text-transform:uppercase;letter-spacing:0.05em;margin-top:6px;
+  }
+  .btn-primary:hover{background:var(--amber-dark);}
+  .btn-ghost{background:transparent;border:1px solid var(--line);padding:6px 10px;font-size:12px;color:var(--slate);}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber-dark);}
+  .btn-icon{background:transparent;border:1px solid var(--line);padding:6px 9px;font-size:12px;}
+  .btn-icon:hover{border-color:var(--navy);}
+
+  .toolbar{display:flex;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;}
+  .toolbar input[type=search]{flex:1;min-width:160px;padding:8px 10px;border:1px solid var(--line);font-size:13px;}
+  .toolbar select{padding:8px 10px;border:1px solid var(--line);font-size:13px;background:#fff;}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead th{
+    text-align:left;padding:10px 12px;background:var(--navy);color:#fff;
+    font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.04em;font-size:12px;font-weight:600;
+  }
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:hover{background:#FBF9F3;}
+  .who{font-weight:600;}
+  .addr{color:var(--slate);font-size:12px;}
+  .badge{
+    display:inline-block;padding:3px 8px;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;
+    border:1px solid currentColor;
+  }
+  .badge.inregistrat{color:var(--amber-dark);}
+  .badge.tranzit{color:#2358A8;}
+  .badge.livrat{color:var(--green);}
+  .actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .price{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+  .empty{padding:50px 20px;text-align:center;color:var(--slate);}
+  .empty .big{font-family:'Barlow Condensed',sans-serif;font-size:22px;color:var(--ink);text-transform:uppercase;margin-bottom:6px;}
+
+  .footer-sum{display:flex;justify-content:flex-end;gap:24px;padding:12px 18px;border-top:2px solid var(--navy);background:#FBF9F3;}
+  .footer-sum .item{text-align:right;}
+  .footer-sum .item .n{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:16px;}
+  .footer-sum .item .l{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--slate);}
+
+  .toast{
+    position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 18px;
+    font-size:13px;border-left:4px solid var(--amber);opacity:0;transform:translateY(10px);
+    transition:all .25s ease;pointer-events:none;z-index:999;
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  /* ---- Label / eticheta printabila ---- */
+  #labelOverlay{
+    position:fixed;inset:0;background:rgba(22,33,62,0.55);display:none;
+    align-items:center;justify-content:center;z-index:1000;padding:20px;
+  }
+  #labelOverlay.show{display:flex;}
+  .label-sheet{
+    background:#fff;width:400px;max-width:100%;border:2px solid var(--ink);position:relative;
+    font-family:'Inter',sans-serif;
+  }
+  .label-head{
+    background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;
+  }
+  .label-head .lname{font-family:'Barlow Condensed',sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:0.05em;}
+  .label-head .lcode{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber);}
+  .label-body{padding:16px;}
+  .label-block{border:1px solid var(--ink);padding:10px 12px;margin-bottom:10px;}
+  .label-block .lbl{font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate);font-weight:700;margin-bottom:3px;}
+  .label-block .val{font-size:14px;font-weight:600;}
+  .label-block .sub{font-size:12px;color:var(--slate);margin-top:2px;}
+  .label-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .label-bignum{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:700;}
+  .label-cut{
+    border-top:2px dashed var(--ink);margin:0;position:relative;
+  }
+  .label-foot{padding:10px 16px 16px;display:flex;justify-content:space-between;align-items:center;}
+  .label-foot .barcode{display:flex;gap:2px;height:32px;align-items:flex-end;}
+  .label-foot .barcode div{width:3px;background:var(--ink);}
+  .close-overlay{position:absolute;top:-14px;right:-14px;background:var(--amber);color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;font-weight:700;border:2px solid #fff;}
+  .print-actions{display:flex;gap:10px;margin-top:16px;justify-content:center;}
+  .print-actions button{padding:10px 18px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;}
+  .btn-print{background:var(--amber);color:#fff;}
+  .btn-close{background:transparent;border:1px solid var(--line);color:var(--slate);}
+
+  @media print{
+    body *{visibility:hidden;}
+    #labelOverlay, #labelOverlay *{visibility:visible;}
+    #labelOverlay{position:absolute;inset:auto;background:none;display:block;padding:0;}
+    .label-sheet{border:2px solid #000;box-shadow:none;position:absolute;top:0;left:0;}
+    .close-overlay, .print-actions{display:none;}
+  }
+
+  .conn-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;}
+  .conn-ok{background:#3EBE7A;}
+  .conn-bad{background:#D14343;}
+  #connMsg{font-size:11px;color:#B9C0D4;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark">C</div>
+    <div>
+      <h1>Registru Colete</h1>
+      <div class="sub" id="connMsg"><span class="conn-dot conn-bad" id="connDot"></span>conectare...</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num" id="statCount">0</div><div class="lbl">Colete</div></div>
+    <div class="stat"><div class="num" id="statKg">0</div><div class="lbl">Kg total</div></div>
+    <div class="stat"><div class="num" id="statVal">0</div><div class="lbl">Valoare (RON)</div></div>
+  </div>
+</header>
+
+<main>
+  <!-- FORM -->
+  <section class="panel">
+    <div class="panel-head"><h2>Colet nou</h2></div>
+    <div class="panel-body">
+      <form id="parcelForm">
+        <div class="divider"><span>Expeditor</span></div>
+        <div class="field">
+          <label>Nume expeditor *</label>
+          <input type="text" id="expNume" required placeholder="Ion Popescu">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Telefon</label>
+            <input type="tel" id="expTelefon" placeholder="07xx xxx xxx">
+          </div>
+        </div>
+        <div class="field">
+          <label>Adresă</label>
+          <textarea id="expAdresa" rows="2" placeholder="Stradă, nr, oraș, județ"></textarea>
+        </div>
+
+        <div class="divider"><span>Destinatar</span></div>
+        <div class="field">
+          <label>Nume destinatar *</label>
+          <input type="text" id="destNume" required placeholder="Maria Ionescu">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Telefon</label>
+            <input type="tel" id="destTelefon" placeholder="07xx xxx xxx">
+          </div>
+        </div>
+        <div class="field">
+          <label>Adresă</label>
+          <textarea id="destAdresa" rows="2" placeholder="Stradă, nr, oraș, județ"></textarea>
+        </div>
+
+        <div class="divider"><span>Detalii colet</span></div>
+        <div class="row2">
+          <div class="field">
+            <label>Greutate (kg) *</label>
+            <input type="number" id="greutate" step="0.01" min="0" required placeholder="2.50">
+          </div>
+          <div class="field">
+            <label>Preț (RON) *</label>
+            <input type="number" id="pret" step="0.01" min="0" required placeholder="25.00">
+          </div>
+        </div>
+        <div class="field">
+          <label>Observații</label>
+          <input type="text" id="observatii" placeholder="Fragil, urgent, etc.">
+        </div>
+
+        <button type="submit" class="btn-primary">+ Înregistrează coletul</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Colete înregistrate</h2>
+      <button class="btn-ghost" id="refreshBtn">↻ Reîmprospătează</button>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Caută după nume, telefon...">
+      <select id="statusFilter">
+        <option value="">Toate statusurile</option>
+        <option value="inregistrat">Înregistrat</option>
+        <option value="tranzit">În tranzit</option>
+        <option value="livrat">Livrat</option>
+      </select>
+    </div>
+    <div id="tableWrap">
+      <div class="empty"><div class="big">Se încarcă...</div></div>
+    </div>
+    <div class="footer-sum">
+      <div class="item"><div class="n" id="sumCount">0</div><div class="l">Colete afișate</div></div>
+      <div class="item"><div class="n" id="sumKg">0 kg</div><div class="l">Greutate</div></div>
+      <div class="item"><div class="n" id="sumVal">0 RON</div><div class="l">Valoare</div></div>
+    </div>
+  </section>
+</main>
+
+<div id="labelOverlay">
+  <div class="label-sheet" id="labelSheet">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== CONFIGURARE SUPABASE ====== */
+const SUPABASE_URL = "https://tdwmjlzrbmgfpeucpwlx.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRkd21qbHpyYm1nZnBldWNwd2x4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MTIwMzcsImV4cCI6MjEwMjE4ODAzN30.izCup6GmRHkDxVhOdH9DwMPk2w80a1PvvyrgznZIA30";
+const TABLE = "colete";
+
+const headers = {
+  "apikey": SUPABASE_ANON_KEY,
+  "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+  "Content-Type": "application/json",
+  "Prefer": "return=representation"
+};
+
+let allParcels = [];
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+async function checkConnection(){
+  const dot = document.getElementById('connDot');
+  const msg = document.getElementById('connMsg');
+  try{
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=id&limit=1`, {headers});
+    if(res.ok){
+      dot.classList.remove('conn-bad'); dot.classList.add('conn-ok');
+      msg.textContent = 'conectat la baza de date';
+    } else {
+      throw new Error('status ' + res.status);
+    }
+  }catch(e){
+    dot.classList.remove('conn-ok'); dot.classList.add('conn-bad');
+    msg.textContent = 'neconectat — verifică SUPABASE_URL / KEY';
+  }
+}
+
+async function loadParcels(){
+  try{
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*&order=created_at.desc`, {headers});
+    if(!res.ok) throw new Error(await res.text());
+    allParcels = await res.json();
+    renderTable();
+    renderHeaderStats();
+  }catch(e){
+    document.getElementById('tableWrap').innerHTML = `<div class="empty"><div class="big">Eroare la încărcare</div>Verifică configurarea Supabase (URL / cheie) din codul sursă.</div>`;
+  }
+}
+
+function renderHeaderStats(){
+  document.getElementById('statCount').textContent = allParcels.length;
+  document.getElementById('statKg').textContent = allParcels.reduce((s,p)=>s+Number(p.greutate_kg||0),0).toFixed(1);
+  document.getElementById('statVal').textContent = allParcels.reduce((s,p)=>s+Number(p.pret||0),0).toFixed(0);
+}
+
+function statusLabel(s){
+  return {inregistrat:'Înregistrat', tranzit:'În tranzit', livrat:'Livrat'}[s] || s;
+}
+
+function renderTable(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const statusF = document.getElementById('statusFilter').value;
+
+  let list = allParcels.filter(p=>{
+    const matchQ = !q || [p.exp_nume,p.dest_nume,p.exp_telefon,p.dest_telefon].join(' ').toLowerCase().includes(q);
+    const matchS = !statusF || p.status === statusF;
+    return matchQ && matchS;
+  });
+
+  const wrap = document.getElementById('tableWrap');
+  if(list.length === 0){
+    wrap.innerHTML = `<div class="empty"><div class="big">Niciun colet</div>Adaugă primul colet din formularul din stânga.</div>`;
+  } else {
+    let rows = list.map(p=>`
+      <tr>
+        <td>
+          <div class="who">${escapeHtml(p.exp_nume)}</div>
+          ${p.exp_telefon ? `<div class="addr">${escapeHtml(p.exp_telefon)}</div>`:''}
+        </td>
+        <td>
+          <div class="who">${escapeHtml(p.dest_nume)}</div>
+          ${p.dest_telefon ? `<div class="addr">${escapeHtml(p.dest_telefon)}</div>`:''}
+        </td>
+        <td class="mono">${Number(p.greutate_kg).toFixed(2)} kg</td>
+        <td class="price">${Number(p.pret).toFixed(2)} ${p.moneda||'RON'}</td>
+        <td>
+          <select class="btn-ghost" onchange="updateStatus('${p.id}', this.value)" style="padding:5px 6px;">
+            ${['inregistrat','tranzit','livrat'].map(s=>`<option value="${s}" ${p.status===s?'selected':''}>${statusLabel(s)}</option>`).join('')}
+          </select>
+        </td>
+        <td>
+          <div class="actions">
+            <button class="btn-icon" onclick="openLabel('${p.id}')">🖨 Etichetă</button>
+            <button class="btn-icon" onclick="deleteParcel('${p.id}')">✕</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+
+    wrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Expeditor</th>
+            <th>Destinatar</th>
+            <th>Greutate</th>
+            <th>Preț</th>
+            <th>Status</th>
+            <th>Acțiuni</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  document.getElementById('sumCount').textContent = list.length;
+  document.getElementById('sumKg').textContent = list.reduce((s,p)=>s+Number(p.greutate_kg||0),0).toFixed(2) + ' kg';
+  document.getElementById('sumVal').textContent = list.reduce((s,p)=>s+Number(p.pret||0),0).toFixed(2) + ' RON';
+}
+
+function escapeHtml(str){
+  if(!str) return '';
+  return str.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+document.getElementById('parcelForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const body = {
+    exp_nume: document.getElementById('expNume').value.trim(),
+    exp_telefon: document.getElementById('expTelefon').value.trim(),
+    exp_adresa: document.getElementById('expAdresa').value.trim(),
+    dest_nume: document.getElementById('destNume').value.trim(),
+    dest_telefon: document.getElementById('destTelefon').value.trim(),
+    dest_adresa: document.getElementById('destAdresa').value.trim(),
+    greutate_kg: parseFloat(document.getElementById('greutate').value),
+    pret: parseFloat(document.getElementById('pret').value),
+    observatii: document.getElementById('observatii').value.trim(),
+    status: 'inregistrat'
+  };
+  try{
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
+      method:'POST', headers, body: JSON.stringify(body)
+    });
+    if(!res.ok) throw new Error(await res.text());
+    toast('Colet înregistrat cu succes');
+    e.target.reset();
+    await loadParcels();
+  }catch(err){
+    toast('Eroare la salvare');
+    console.error(err);
+  }
+});
+
+async function updateStatus(id, status){
+  try{
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}`, {
+      method:'PATCH', headers, body: JSON.stringify({status})
+    });
+    if(!res.ok) throw new Error(await res.text());
+    toast('Status actualizat');
+    await loadParcels();
+  }catch(err){
+    toast('Eroare la actualizare');
+  }
+}
+
+async function deleteParcel(id){
+  if(!confirm('Ștergi acest colet din registru?')) return;
+  try{
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}`, {method:'DELETE', headers});
+    if(!res.ok) throw new Error(await res.text());
+    toast('Colet șters');
+    await loadParcels();
+  }catch(err){
+    toast('Eroare la ștergere');
+  }
+}
+
+function trackCode(id){
+  return 'CLT-' + id.replace(/-/g,'').slice(0,8).toUpperCase();
+}
+
+function openLabel(id){
+  const p = allParcels.find(x=>x.id===id);
+  if(!p) return;
+  const code = trackCode(p.id);
+  const bars = Array.from({length:38}).map(()=>`<div style="height:${12+Math.floor(Math.random()*20)}px;"></div>`).join('');
+  document.getElementById('labelSheet').innerHTML = `
+    <button class="close-overlay" onclick="closeLabel()">✕</button>
+    <div class="label-head">
+      <div class="lname">Aviz de expediere</div>
+      <div class="lcode">${code}</div>
+    </div>
+    <div class="label-body">
+      <div class="label-block">
+        <div class="lbl">Expeditor</div>
+        <div class="val">${escapeHtml(p.exp_nume)}</div>
+        ${p.exp_telefon?`<div class="sub">${escapeHtml(p.exp_telefon)}</div>`:''}
+        ${p.exp_adresa?`<div class="sub">${escapeHtml(p.exp_adresa)}</div>`:''}
+      </div>
+      <div class="label-block">
+        <div class="lbl">Destinatar</div>
+        <div class="val">${escapeHtml(p.dest_nume)}</div>
+        ${p.dest_telefon?`<div class="sub">${escapeHtml(p.dest_telefon)}</div>`:''}
+        ${p.dest_adresa?`<div class="sub">${escapeHtml(p.dest_adresa)}</div>`:''}
+      </div>
+      <div class="label-grid">
+        <div class="label-block">
+          <div class="lbl">Greutate</div>
+          <div class="label-bignum">${Number(p.greutate_kg).toFixed(2)}<span style="font-size:14px;"> kg</span></div>
+        </div>
+        <div class="label-block">
+          <div class="lbl">Preț</div>
+          <div class="label-bignum">${Number(p.pret).toFixed(2)}<span style="font-size:14px;"> ${p.moneda||'RON'}</span></div>
+        </div>
+      </div>
+      ${p.observatii ? `<div class="label-block"><div class="lbl">Observații</div><div class="val" style="font-size:12px;">${escapeHtml(p.observatii)}</div></div>` : ''}
+    </div>
+    <hr class="label-cut">
+    <div class="label-foot">
+      <div class="barcode">${bars}</div>
+      <div class="mono" style="font-size:11px;">${code}</div>
+    </div>
+    <div class="print-actions" style="padding:0 16px 16px;">
+      <button class="btn-print" onclick="window.print()">Tipărește</button>
+      <button class="btn-close" onclick="closeLabel()">Închide</button>
+    </div>
+  `;
+  document.getElementById('labelOverlay').classList.add('show');
+}
+function closeLabel(){
+  document.getElementById('labelOverlay').classList.remove('show');
+}
+
+document.getElementById('searchInput').addEventListener('input', renderTable);
+document.getElementById('statusFilter').addEventListener('change', renderTable);
+document.getElementById('refreshBtn').addEventListener('click', loadParcels);
+
+checkConnection();
+loadParcels();
+</script>
+</body>
+</html>
