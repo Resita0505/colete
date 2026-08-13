@@ -24,6 +24,31 @@
   body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;}
   .mono{font-family:'IBM Plex Mono',monospace;}
   .disp{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.03em;}
+  .hidden{display:none !important;}
+
+  /* ===== LOGIN SCREEN ===== */
+  #loginScreen{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:var(--navy);
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 14px);
+    padding:20px;
+  }
+  .login-card{
+    background:var(--paper-2);width:360px;max-width:100%;border-top:4px solid var(--amber);
+    padding:32px 30px;box-shadow:0 20px 60px rgba(0,0,0,0.35);
+  }
+  .login-card .brand-mark{
+    width:44px;height:44px;border:2px solid var(--amber);color:var(--amber);
+    display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:22px;margin-bottom:14px;
+  }
+  .login-card h1{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.04em;font-size:24px;margin:0 0 4px;}
+  .login-card .sub{font-size:12px;color:var(--slate);margin-bottom:22px;}
+  .login-error{background:#FBEAE6;border-left:3px solid var(--red);color:var(--red);font-size:12.5px;padding:9px 11px;margin-bottom:14px;display:none;}
+  .login-error.show{display:block;}
+
+  main{max-width:1280px;margin:0 auto;padding:28px 32px 80px;display:grid;grid-template-columns:380px 1fr;gap:28px;}
+  @media (max-width:900px){ main{grid-template-columns:1fr;} }
 
   header.top{
     background:var(--navy);
@@ -33,6 +58,8 @@
     align-items:center;
     justify-content:space-between;
     border-bottom:4px solid var(--amber);
+    flex-wrap:wrap;
+    gap:14px;
   }
   header.top .brand{display:flex;align-items:center;gap:14px;}
   header.top .brand-mark{
@@ -40,17 +67,22 @@
     display:flex;align-items:center;justify-content:center;
     font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;
     color:var(--amber);
-    transform:rotate(0deg);
   }
   header.top h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;margin:0;letter-spacing:0.04em;text-transform:uppercase;}
-  header.top .sub{font-size:12px;color:#B9C0D4;margin-top:2px;letter-spacing:0.08em;text-transform:uppercase;}
-  header.top .stats{display:flex;gap:28px;}
+  header.top .sub{font-size:12px;color:#B9C0D4;margin-top:2px;letter-spacing:0.06em;}
+  header.top .stats{display:flex;gap:28px;align-items:center;}
   header.top .stat{text-align:right;}
   header.top .stat .num{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:600;color:var(--amber);line-height:1;}
   header.top .stat .lbl{font-size:10px;color:#B9C0D4;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;}
-
-  main{max-width:1280px;margin:0 auto;padding:28px 32px 80px;display:grid;grid-template-columns:380px 1fr;gap:28px;}
-  @media (max-width:900px){ main{grid-template-columns:1fr;} }
+  .user-chip{
+    display:flex;align-items:center;gap:10px;background:var(--navy-2);border:1px solid #33406B;padding:8px 12px;
+  }
+  .user-chip .who{font-size:12px;}
+  .user-chip .who b{color:#fff;}
+  .user-chip .role-badge{font-size:9px;text-transform:uppercase;letter-spacing:0.06em;background:var(--amber);color:#fff;padding:2px 6px;font-weight:700;}
+  .user-chip .role-badge.master{background:#2358A8;}
+  .btn-logout{background:transparent;border:1px solid #4A5680;color:#B9C0D4;padding:6px 10px;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;}
+  .btn-logout:hover{border-color:var(--amber);color:var(--amber);}
 
   .panel{background:var(--paper-2);border:1px solid var(--line);}
   .panel-head{
@@ -95,6 +127,7 @@
   tbody tr:hover{background:#FBF9F3;}
   .who{font-weight:600;}
   .addr{color:var(--slate);font-size:12px;}
+  .agency-tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:var(--navy);background:#E9ECF5;padding:3px 7px;}
   .badge{
     display:inline-block;padding:3px 8px;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;
     border:1px solid currentColor;
@@ -107,15 +140,21 @@
   .empty{padding:50px 20px;text-align:center;color:var(--slate);}
   .empty .big{font-family:'Barlow Condensed',sans-serif;font-size:22px;color:var(--ink);text-transform:uppercase;margin-bottom:6px;}
 
-  .footer-sum{display:flex;justify-content:flex-end;gap:24px;padding:12px 18px;border-top:2px solid var(--navy);background:#FBF9F3;}
+  .footer-sum{display:flex;justify-content:flex-end;gap:24px;padding:12px 18px;border-top:2px solid var(--navy);background:#FBF9F3;flex-wrap:wrap;}
   .footer-sum .item{text-align:right;}
   .footer-sum .item .n{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:16px;}
   .footer-sum .item .l{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--slate);}
 
+  /* per-agency breakdown (master only) */
+  .agency-breakdown{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);}
+  .agency-card{border:1px solid var(--line);padding:10px 12px;}
+  .agency-card .name{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--navy);}
+  .agency-card .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--slate);margin-top:4px;}
+
   .toast{
     position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 18px;
     font-size:13px;border-left:4px solid var(--amber);opacity:0;transform:translateY(10px);
-    transition:all .25s ease;pointer-events:none;z-index:999;
+    transition:all .25s ease;pointer-events:none;z-index:999;max-width:320px;
   }
   .toast.show{opacity:1;transform:translateY(0);}
 
@@ -141,9 +180,7 @@
   .label-block .sub{font-size:12px;color:var(--slate);margin-top:2px;}
   .label-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .label-bignum{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:700;}
-  .label-cut{
-    border-top:2px dashed var(--ink);margin:0;position:relative;
-  }
+  .label-cut{border-top:2px dashed var(--ink);margin:0;position:relative;}
   .label-foot{padding:10px 16px 16px;display:flex;justify-content:space-between;align-items:center;}
   .label-foot .barcode{display:flex;gap:2px;height:32px;align-items:flex-end;}
   .label-foot .barcode div{width:3px;background:var(--ink);}
@@ -152,6 +189,19 @@
   .print-actions button{padding:10px 18px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;}
   .btn-print{background:var(--amber);color:#fff;}
   .btn-close{background:transparent;border:1px solid var(--line);color:var(--slate);}
+
+  /* ---- Admin panel (users) ---- */
+  #adminOverlay{
+    position:fixed;inset:0;background:rgba(22,33,62,0.55);display:none;
+    align-items:flex-start;justify-content:center;z-index:1000;padding:40px 20px;overflow-y:auto;
+  }
+  #adminOverlay.show{display:flex;}
+  .admin-sheet{background:#fff;width:520px;max-width:100%;position:relative;border-top:4px solid var(--amber);}
+  .admin-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;}
+  .admin-head h2{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:20px;margin:0;}
+  .admin-body{padding:20px 22px;}
+  .user-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;}
+  .user-row:last-child{border-bottom:none;}
 
   @media print{
     body *{visibility:hidden;}
@@ -164,114 +214,194 @@
   .conn-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;}
   .conn-ok{background:#3EBE7A;}
   .conn-bad{background:#D14343;}
-  #connMsg{font-size:11px;color:#B9C0D4;}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">
+<!-- ============ LOGIN ============ -->
+<div id="loginScreen">
+  <div class="login-card">
     <div class="brand-mark">C</div>
-    <div>
-      <h1>Registru Colete</h1>
-      <div class="sub" id="connMsg"><span class="conn-dot conn-bad" id="connDot"></span>conectare...</div>
+    <h1>Registru Colete</h1>
+    <div class="sub">Conectează-te cu contul agenției tale</div>
+    <div class="login-error" id="loginError"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label>Utilizator</label>
+        <input type="text" id="loginUser" autocomplete="username" required placeholder="ex: dortmund">
+      </div>
+      <div class="field">
+        <label>Parolă</label>
+        <input type="password" id="loginPass" autocomplete="current-password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn-primary" id="loginBtn">Conectare</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <div>
+        <h1>Registru Colete</h1>
+        <div class="sub"><span class="conn-dot conn-ok"></span>conectat</div>
+      </div>
     </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="num" id="statCount">0</div><div class="lbl">Colete</div></div>
-    <div class="stat"><div class="num" id="statKg">0</div><div class="lbl">Kg total</div></div>
-    <div class="stat"><div class="num" id="statVal">0</div><div class="lbl">Valoare (RON)</div></div>
-  </div>
-</header>
+    <div class="stats">
+      <div class="stat"><div class="num" id="statCount">0</div><div class="lbl">Colete</div></div>
+      <div class="stat"><div class="num" id="statKg">0</div><div class="lbl">Kg total</div></div>
+      <div class="stat"><div class="num" id="statVal">0</div><div class="lbl">Valoare (RON)</div></div>
+      <div class="user-chip">
+        <div class="who"><b id="whoUser"></b><br><span id="whoAgentie"></span></div>
+        <span class="role-badge" id="roleBadge"></span>
+      </div>
+      <button class="btn-ghost" id="adminBtn" style="display:none;">👤 Utilizatori</button>
+      <button class="btn-logout" id="logoutBtn">Ieșire</button>
+    </div>
+  </header>
 
-<main>
-  <!-- FORM -->
-  <section class="panel">
-    <div class="panel-head"><h2>Colet nou</h2></div>
-    <div class="panel-body">
-      <form id="parcelForm">
-        <div class="divider"><span>Expeditor</span></div>
-        <div class="field">
-          <label>Nume expeditor *</label>
-          <input type="text" id="expNume" required placeholder="Ion Popescu">
+  <main>
+    <!-- FORM -->
+    <section class="panel">
+      <div class="panel-head"><h2>Colet nou</h2></div>
+      <div class="panel-body">
+        <form id="parcelForm">
+          <div class="field" id="agentieSelectWrap" style="display:none;">
+            <label>Agenție *</label>
+            <select id="agentieSelect" required></select>
+          </div>
+
+          <div class="divider"><span>Expeditor</span></div>
+          <div class="field">
+            <label>Nume expeditor *</label>
+            <input type="text" id="expNume" required placeholder="Ion Popescu">
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Telefon</label>
+              <input type="tel" id="expTelefon" placeholder="07xx xxx xxx">
+            </div>
+          </div>
+          <div class="field">
+            <label>Adresă</label>
+            <textarea id="expAdresa" rows="2" placeholder="Stradă, nr, oraș, județ"></textarea>
+          </div>
+
+          <div class="divider"><span>Destinatar</span></div>
+          <div class="field">
+            <label>Nume destinatar *</label>
+            <input type="text" id="destNume" required placeholder="Maria Ionescu">
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Telefon</label>
+              <input type="tel" id="destTelefon" placeholder="07xx xxx xxx">
+            </div>
+          </div>
+          <div class="field">
+            <label>Adresă</label>
+            <textarea id="destAdresa" rows="2" placeholder="Stradă, nr, oraș, județ"></textarea>
+          </div>
+
+          <div class="divider"><span>Detalii colet</span></div>
+          <div class="row2">
+            <div class="field">
+              <label>Greutate (kg) *</label>
+              <input type="number" id="greutate" step="0.01" min="0" required placeholder="2.50">
+            </div>
+            <div class="field">
+              <label>Preț (RON) *</label>
+              <input type="number" id="pret" step="0.01" min="0" required placeholder="25.00">
+            </div>
+          </div>
+          <div class="field">
+            <label>Observații</label>
+            <input type="text" id="observatii" placeholder="Fragil, urgent, etc.">
+          </div>
+
+          <button type="submit" class="btn-primary">+ Înregistrează coletul</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LIST -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="listTitle">Colete înregistrate</h2>
+        <button class="btn-ghost" id="refreshBtn">↻ Reîmprospătează</button>
+      </div>
+
+      <div class="agency-breakdown hidden" id="agencyBreakdown"></div>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Caută după nume, telefon...">
+        <select id="statusFilter">
+          <option value="">Toate statusurile</option>
+          <option value="inregistrat">Înregistrat</option>
+          <option value="tranzit">În tranzit</option>
+          <option value="livrat">Livrat</option>
+        </select>
+        <select id="agentieFilter" class="hidden"></select>
+      </div>
+      <div id="tableWrap">
+        <div class="empty"><div class="big">Se încarcă...</div></div>
+      </div>
+      <div class="footer-sum">
+        <div class="item"><div class="n" id="sumCount">0</div><div class="l">Colete afișate</div></div>
+        <div class="item"><div class="n" id="sumKg">0 kg</div><div class="l">Greutate</div></div>
+        <div class="item"><div class="n" id="sumVal">0 RON</div><div class="l">Valoare</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- eticheta printabila -->
+<div id="labelOverlay">
+  <div class="label-sheet" id="labelSheet"></div>
+</div>
+
+<!-- admin: utilizatori -->
+<div id="adminOverlay">
+  <div class="admin-sheet">
+    <div class="admin-head">
+      <h2>Utilizatori &amp; agenții</h2>
+      <button class="close-overlay" style="position:static;background:var(--slate);" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-body">
+      <div class="divider" style="margin-top:0;"><span>Utilizatori existenți</span></div>
+      <div id="userList" style="margin-bottom:20px;"></div>
+
+      <div class="divider"><span>Adaugă utilizator nou</span></div>
+      <div class="login-error" id="adminError"></div>
+      <form id="newUserForm">
+        <div class="row2">
+          <div class="field">
+            <label>Rol</label>
+            <select id="newRol">
+              <option value="agentie">Agenție</option>
+              <option value="master">Master</option>
+            </select>
+          </div>
+          <div class="field" id="newAgentieWrap">
+            <label>Nume agenție</label>
+            <input type="text" id="newAgentie" placeholder="ex: München">
+          </div>
         </div>
         <div class="row2">
           <div class="field">
-            <label>Telefon</label>
-            <input type="tel" id="expTelefon" placeholder="07xx xxx xxx">
-          </div>
-        </div>
-        <div class="field">
-          <label>Adresă</label>
-          <textarea id="expAdresa" rows="2" placeholder="Stradă, nr, oraș, județ"></textarea>
-        </div>
-
-        <div class="divider"><span>Destinatar</span></div>
-        <div class="field">
-          <label>Nume destinatar *</label>
-          <input type="text" id="destNume" required placeholder="Maria Ionescu">
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label>Telefon</label>
-            <input type="tel" id="destTelefon" placeholder="07xx xxx xxx">
-          </div>
-        </div>
-        <div class="field">
-          <label>Adresă</label>
-          <textarea id="destAdresa" rows="2" placeholder="Stradă, nr, oraș, județ"></textarea>
-        </div>
-
-        <div class="divider"><span>Detalii colet</span></div>
-        <div class="row2">
-          <div class="field">
-            <label>Greutate (kg) *</label>
-            <input type="number" id="greutate" step="0.01" min="0" required placeholder="2.50">
+            <label>Utilizator (login)</label>
+            <input type="text" id="newUsername" required placeholder="ex: munchen">
           </div>
           <div class="field">
-            <label>Preț (RON) *</label>
-            <input type="number" id="pret" step="0.01" min="0" required placeholder="25.00">
+            <label>Parolă</label>
+            <input type="text" id="newPassword" required placeholder="min. 6 caractere">
           </div>
         </div>
-        <div class="field">
-          <label>Observații</label>
-          <input type="text" id="observatii" placeholder="Fragil, urgent, etc.">
-        </div>
-
-        <button type="submit" class="btn-primary">+ Înregistrează coletul</button>
+        <button type="submit" class="btn-primary">+ Creează utilizator</button>
       </form>
     </div>
-  </section>
-
-  <!-- LIST -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Colete înregistrate</h2>
-      <button class="btn-ghost" id="refreshBtn">↻ Reîmprospătează</button>
-    </div>
-    <div class="toolbar">
-      <input type="search" id="searchInput" placeholder="Caută după nume, telefon...">
-      <select id="statusFilter">
-        <option value="">Toate statusurile</option>
-        <option value="inregistrat">Înregistrat</option>
-        <option value="tranzit">În tranzit</option>
-        <option value="livrat">Livrat</option>
-      </select>
-    </div>
-    <div id="tableWrap">
-      <div class="empty"><div class="big">Se încarcă...</div></div>
-    </div>
-    <div class="footer-sum">
-      <div class="item"><div class="n" id="sumCount">0</div><div class="l">Colete afișate</div></div>
-      <div class="item"><div class="n" id="sumKg">0 kg</div><div class="l">Greutate</div></div>
-      <div class="item"><div class="n" id="sumVal">0 RON</div><div class="l">Valoare</div></div>
-    </div>
-  </section>
-</main>
-
-<div id="labelOverlay">
-  <div class="label-sheet" id="labelSheet">
-    <!-- populated by JS -->
   </div>
 </div>
 
@@ -283,48 +413,142 @@ const SUPABASE_URL = "https://tdwmjlzrbmgfpeucpwlx.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRkd21qbHpyYm1nZnBldWNwd2x4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MTIwMzcsImV4cCI6MjEwMjE4ODAzN30.izCup6GmRHkDxVhOdH9DwMPk2w80a1PvvyrgznZIA30";
 const TABLE = "colete";
 
-const headers = {
-  "apikey": SUPABASE_ANON_KEY,
-  "Authorization": "Bearer " + SUPABASE_ANON_KEY,
-  "Content-Type": "application/json",
-  "Prefer": "return=representation"
-};
-
+let session = null;   // { access_token, user }
+let profile = null;   // { username, rol, agentie }
 let allParcels = [];
+let allAgencies = [];
+
+function authHeaders(){
+  return {
+    "apikey": SUPABASE_ANON_KEY,
+    "Authorization": "Bearer " + (session ? session.access_token : SUPABASE_ANON_KEY),
+    "Content-Type": "application/json",
+    "Prefer": "return=representation"
+  };
+}
 
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 2600);
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+function escapeHtml(str){
+  if(!str) return '';
+  return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-async function checkConnection(){
-  const dot = document.getElementById('connDot');
-  const msg = document.getElementById('connMsg');
-  try{
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=id&limit=1`, {headers});
-    if(res.ok){
-      dot.classList.remove('conn-bad'); dot.classList.add('conn-ok');
-      msg.textContent = 'conectat la baza de date';
-    } else {
-      throw new Error('status ' + res.status);
-    }
-  }catch(e){
-    dot.classList.remove('conn-ok'); dot.classList.add('conn-bad');
-    msg.textContent = 'neconectat — verifică SUPABASE_URL / KEY';
-  }
+/* ================= AUTENTIFICARE ================= */
+
+function saveSession(s){
+  session = s;
+  localStorage.setItem('colete_session', JSON.stringify(s));
 }
+function loadSession(){
+  const raw = localStorage.getItem('colete_session');
+  if(!raw) return null;
+  try{ return JSON.parse(raw); }catch(e){ return null; }
+}
+function clearSession(){
+  session = null; profile = null;
+  localStorage.removeItem('colete_session');
+}
+
+async function login(username, password){
+  const email = username.trim().toLowerCase() + '@colete.local';
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error_description || data.msg || 'Utilizator sau parolă greșită');
+  saveSession(data);
+  await loadProfile();
+}
+
+async function loadProfile(){
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=username,rol,agentie&id=eq.${session.user.id}`, {
+    headers: authHeaders()
+  });
+  const rows = await res.json();
+  if(!res.ok || !rows.length) throw new Error('Nu am găsit profilul utilizatorului');
+  profile = rows[0];
+}
+
+function logout(){
+  clearSession();
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const errBox = document.getElementById('loginError');
+  errBox.classList.remove('show');
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Se conectează...';
+  try{
+    await login(document.getElementById('loginUser').value, document.getElementById('loginPass').value);
+    await enterApp();
+  }catch(err){
+    errBox.textContent = err.message;
+    errBox.classList.add('show');
+  }finally{
+    btn.disabled = false; btn.textContent = 'Conectare';
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', logout);
+
+async function enterApp(){
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+
+  document.getElementById('whoUser').textContent = profile.username;
+  document.getElementById('whoAgentie').textContent = profile.rol === 'master' ? 'Toate agențiile' : profile.agentie;
+  const badge = document.getElementById('roleBadge');
+  badge.textContent = profile.rol === 'master' ? 'Master' : 'Agenție';
+  badge.classList.toggle('master', profile.rol === 'master');
+
+  const isMaster = profile.rol === 'master';
+  document.getElementById('adminBtn').style.display = isMaster ? '' : 'none';
+  document.getElementById('agentieFilter').classList.toggle('hidden', !isMaster);
+  document.getElementById('agentieSelectWrap').style.display = isMaster ? '' : 'none';
+  document.getElementById('listTitle').textContent = isMaster ? 'Colete — toate agențiile' : `Colete — ${profile.agentie}`;
+
+  if(isMaster) await loadAgencies();
+  await loadParcels();
+}
+
+/* ================= AGENȚII (pt. master) ================= */
+
+async function loadAgencies(){
+  try{
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=agentie&rol=eq.agentie`, { headers: authHeaders() });
+    const rows = await res.json();
+    allAgencies = [...new Set(rows.map(r=>r.agentie).filter(Boolean))].sort();
+    const sel = document.getElementById('agentieSelect');
+    sel.innerHTML = allAgencies.map(a=>`<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+    const filt = document.getElementById('agentieFilter');
+    filt.innerHTML = `<option value="">Toate agențiile</option>` + allAgencies.map(a=>`<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+  }catch(e){ console.error(e); }
+}
+
+/* ================= COLETE ================= */
 
 async function loadParcels(){
   try{
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*&order=created_at.desc`, {headers});
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*&order=created_at.desc`, { headers: authHeaders() });
     if(!res.ok) throw new Error(await res.text());
     allParcels = await res.json();
     renderTable();
     renderHeaderStats();
+    if(profile.rol === 'master') renderAgencyBreakdown();
   }catch(e){
-    document.getElementById('tableWrap').innerHTML = `<div class="empty"><div class="big">Eroare la încărcare</div>Verifică configurarea Supabase (URL / cheie) din codul sursă.</div>`;
+    document.getElementById('tableWrap').innerHTML = `<div class="empty"><div class="big">Eroare la încărcare</div>${escapeHtml(e.message)}</div>`;
   }
 }
 
@@ -334,6 +558,26 @@ function renderHeaderStats(){
   document.getElementById('statVal').textContent = allParcels.reduce((s,p)=>s+Number(p.pret||0),0).toFixed(0);
 }
 
+function renderAgencyBreakdown(){
+  const box = document.getElementById('agencyBreakdown');
+  const byAgency = {};
+  allParcels.forEach(p=>{
+    const a = p.agentie || '—';
+    if(!byAgency[a]) byAgency[a] = {n:0, kg:0, val:0};
+    byAgency[a].n++; byAgency[a].kg += Number(p.greutate_kg||0); byAgency[a].val += Number(p.pret||0);
+  });
+  const keys = Object.keys(byAgency).sort();
+  if(keys.length === 0){ box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = keys.map(a=>`
+    <div class="agency-card">
+      <div class="name">${escapeHtml(a)}</div>
+      <div class="n">${byAgency[a].n} colete</div>
+      <div class="n">${byAgency[a].kg.toFixed(1)} kg · ${byAgency[a].val.toFixed(0)} RON</div>
+    </div>
+  `).join('');
+}
+
 function statusLabel(s){
   return {inregistrat:'Înregistrat', tranzit:'În tranzit', livrat:'Livrat'}[s] || s;
 }
@@ -341,19 +585,23 @@ function statusLabel(s){
 function renderTable(){
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   const statusF = document.getElementById('statusFilter').value;
+  const agentieF = document.getElementById('agentieFilter').value;
 
   let list = allParcels.filter(p=>{
     const matchQ = !q || [p.exp_nume,p.dest_nume,p.exp_telefon,p.dest_telefon].join(' ').toLowerCase().includes(q);
     const matchS = !statusF || p.status === statusF;
-    return matchQ && matchS;
+    const matchA = !agentieF || p.agentie === agentieF;
+    return matchQ && matchS && matchA;
   });
 
+  const isMaster = profile.rol === 'master';
   const wrap = document.getElementById('tableWrap');
   if(list.length === 0){
     wrap.innerHTML = `<div class="empty"><div class="big">Niciun colet</div>Adaugă primul colet din formularul din stânga.</div>`;
   } else {
     let rows = list.map(p=>`
       <tr>
+        ${isMaster ? `<td><span class="agency-tag">${escapeHtml(p.agentie||'—')}</span></td>` : ''}
         <td>
           <div class="who">${escapeHtml(p.exp_nume)}</div>
           ${p.exp_telefon ? `<div class="addr">${escapeHtml(p.exp_telefon)}</div>`:''}
@@ -382,6 +630,7 @@ function renderTable(){
       <table>
         <thead>
           <tr>
+            ${isMaster ? '<th>Agenție</th>' : ''}
             <th>Expeditor</th>
             <th>Destinatar</th>
             <th>Greutate</th>
@@ -400,14 +649,13 @@ function renderTable(){
   document.getElementById('sumVal').textContent = list.reduce((s,p)=>s+Number(p.pret||0),0).toFixed(2) + ' RON';
 }
 
-function escapeHtml(str){
-  if(!str) return '';
-  return str.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
 document.getElementById('parcelForm').addEventListener('submit', async (e)=>{
   e.preventDefault();
+  const isMaster = profile.rol === 'master';
+  const agentie = isMaster ? document.getElementById('agentieSelect').value : profile.agentie;
+
   const body = {
+    agentie,
     exp_nume: document.getElementById('expNume').value.trim(),
     exp_telefon: document.getElementById('expTelefon').value.trim(),
     exp_adresa: document.getElementById('expAdresa').value.trim(),
@@ -421,7 +669,7 @@ document.getElementById('parcelForm').addEventListener('submit', async (e)=>{
   };
   try{
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
-      method:'POST', headers, body: JSON.stringify(body)
+      method:'POST', headers: authHeaders(), body: JSON.stringify(body)
     });
     if(!res.ok) throw new Error(await res.text());
     toast('Colet înregistrat cu succes');
@@ -436,7 +684,7 @@ document.getElementById('parcelForm').addEventListener('submit', async (e)=>{
 async function updateStatus(id, status){
   try{
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}`, {
-      method:'PATCH', headers, body: JSON.stringify({status})
+      method:'PATCH', headers: authHeaders(), body: JSON.stringify({status})
     });
     if(!res.ok) throw new Error(await res.text());
     toast('Status actualizat');
@@ -449,7 +697,7 @@ async function updateStatus(id, status){
 async function deleteParcel(id){
   if(!confirm('Ștergi acest colet din registru?')) return;
   try{
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}`, {method:'DELETE', headers});
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}`, {method:'DELETE', headers: authHeaders()});
     if(!res.ok) throw new Error(await res.text());
     toast('Colet șters');
     await loadParcels();
@@ -458,9 +706,7 @@ async function deleteParcel(id){
   }
 }
 
-function trackCode(id){
-  return 'CLT-' + id.replace(/-/g,'').slice(0,8).toUpperCase();
-}
+function trackCode(id){ return 'CLT-' + id.replace(/-/g,'').slice(0,8).toUpperCase(); }
 
 function openLabel(id){
   const p = allParcels.find(x=>x.id===id);
@@ -474,6 +720,10 @@ function openLabel(id){
       <div class="lcode">${code}</div>
     </div>
     <div class="label-body">
+      <div class="label-block">
+        <div class="lbl">Agenție</div>
+        <div class="val">${escapeHtml(p.agentie || '—')}</div>
+      </div>
       <div class="label-block">
         <div class="lbl">Expeditor</div>
         <div class="val">${escapeHtml(p.exp_nume)}</div>
@@ -510,16 +760,84 @@ function openLabel(id){
   `;
   document.getElementById('labelOverlay').classList.add('show');
 }
-function closeLabel(){
-  document.getElementById('labelOverlay').classList.remove('show');
-}
+function closeLabel(){ document.getElementById('labelOverlay').classList.remove('show'); }
 
 document.getElementById('searchInput').addEventListener('input', renderTable);
 document.getElementById('statusFilter').addEventListener('change', renderTable);
+document.getElementById('agentieFilter').addEventListener('change', renderTable);
 document.getElementById('refreshBtn').addEventListener('click', loadParcels);
 
-checkConnection();
-loadParcels();
+/* ================= ADMIN: UTILIZATORI ================= */
+
+document.getElementById('adminBtn').addEventListener('click', openAdmin);
+
+async function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('show');
+  await refreshUserList();
+}
+function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('show'); }
+
+async function refreshUserList(){
+  try{
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=username,rol,agentie&order=rol.asc`, { headers: authHeaders() });
+    const rows = await res.json();
+    document.getElementById('userList').innerHTML = rows.map(u=>`
+      <div class="user-row">
+        <span><b>${escapeHtml(u.username)}</b> ${u.rol === 'master' ? '(master)' : ''}</span>
+        <span class="agency-tag">${escapeHtml(u.rol === 'master' ? 'toate agențiile' : u.agentie)}</span>
+      </div>
+    `).join('');
+  }catch(e){ console.error(e); }
+}
+
+document.getElementById('newRol').addEventListener('change', (e)=>{
+  document.getElementById('newAgentieWrap').style.display = e.target.value === 'master' ? 'none' : '';
+});
+
+document.getElementById('newUserForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const errBox = document.getElementById('adminError');
+  errBox.classList.remove('show');
+  const body = {
+    username: document.getElementById('newUsername').value.trim(),
+    password: document.getElementById('newPassword').value,
+    rol: document.getElementById('newRol').value,
+    agentie: document.getElementById('newAgentie').value.trim()
+  };
+  try{
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-create-user`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || 'Eroare la creare');
+    toast('Utilizator creat: ' + body.username);
+    e.target.reset();
+    document.getElementById('newAgentieWrap').style.display = '';
+    await refreshUserList();
+    await loadAgencies();
+  }catch(err){
+    errBox.textContent = err.message;
+    errBox.classList.add('show');
+  }
+});
+
+/* ================= PORNIRE ================= */
+(async function init(){
+  const saved = loadSession();
+  if(saved){
+    session = saved;
+    try{
+      await loadProfile();
+      await enterApp();
+      return;
+    }catch(e){
+      clearSession();
+    }
+  }
+  document.getElementById('loginScreen').classList.remove('hidden');
+})();
 </script>
 </body>
 </html>
